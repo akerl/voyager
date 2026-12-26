@@ -1,3 +1,4 @@
+// Package cartogram defines a set of configurations for account hopping
 package cartogram
 
 import (

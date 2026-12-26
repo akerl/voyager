@@ -1,3 +1,4 @@
+// Package travel defines how to hop between accounts in the DAG
 package travel
 
 import (

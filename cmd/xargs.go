@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 
 	"github.com/akerl/voyager/v3/cartogram"
@@ -30,7 +31,9 @@ func init() {
 	xargsCmd.Flags().Bool("skipconfirm", false, "Skip confirmation prompt")
 }
 
-// revive:disable-next-line:cyclomatic
+//revive:disable-next-line:cyclomatic
+//revive:disable-next-line:cognitive-complexity
+//revive:disable-next-line:function-length
 func xargsRunner(cmd *cobra.Command, args []string) error {
 	flags := cmd.Flags()
 
@@ -64,7 +67,7 @@ func xargsRunner(cmd *cobra.Command, args []string) error {
 		return err
 	}
 	if commandStr == "" {
-		return fmt.Errorf("command must be provided via --command / -c")
+		return errors.New("command must be provided via --command / -c")
 	}
 
 	skipConfirm, err := flags.GetBool("skipconfirm")

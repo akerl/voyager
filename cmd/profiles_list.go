@@ -2,7 +2,7 @@ package cmd
 
 import (
 	"fmt"
-	"sort"
+	"slices"
 
 	"github.com/akerl/voyager/v3/profiles"
 
@@ -33,7 +33,7 @@ func profilesListRunner(_ *cobra.Command, _ []string) error {
 		return nil
 	}
 
-	sort.Strings(existing)
+	slices.Sort(existing)
 	for _, item := range existing {
 		creds, err := store.Lookup(item)
 		if err != nil {

@@ -1,6 +1,7 @@
 package cartogram
 
 import (
+	"errors"
 	"fmt"
 	"io/ioutil"
 	"path"
@@ -9,12 +10,15 @@ import (
 	"github.com/akerl/input/list"
 )
 
+//revive:disable:line-length-limit
 const (
 	// accountRegexString matches an account number with an optional /$role_name
-	// Per https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html .
+	// https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html
 	// role names can contain alphanumeric characters, and these symbols: +=,.@_-
 	accountRegexString = `^(\d{12})$`
 )
+
+//revive:enable:line-length-limit
 
 var accountRegex = regexp.MustCompile(accountRegexString)
 
@@ -26,7 +30,10 @@ func (cp Pack) Find(args []string) (Account, error) {
 	return cp.FindWithPrompt(args, list.Default())
 }
 
-// FindWithPrompt checks both Lookup and Search for an account with a custom prompt
+// FindWithPrompt checks both Lookup and Search for an account with a custom
+// prompt
+//
+//revive:disable-next-line:line-length-limit
 func (cp Pack) FindWithPrompt(args []string, prompt list.Prompt) (Account, error) {
 	var targetAccount Account
 	var err error
@@ -42,7 +49,8 @@ func (cp Pack) FindWithPrompt(args []string, prompt list.Prompt) (Account, error
 		return targetAccount, err
 	}
 
-	return targetAccount, fmt.Errorf("unable to locate an account with provided info")
+	errMsg := errors.New("unable to locate an account with provided info")
+	return targetAccount, errMsg
 }
 
 func (cp Pack) findDirectAccount(args []string) (bool, Account, error) {
@@ -51,6 +59,7 @@ func (cp Pack) findDirectAccount(args []string) (bool, Account, error) {
 		return false, account, nil
 	}
 	accountID := args[0]
+	//revive:disable-next-line:line-length-limit
 	logger.InfoMsgf("looking up account as potential direct match: %s", accountID)
 	if !accountRegex.MatchString(accountID) {
 		return false, account, nil
@@ -63,8 +72,12 @@ func (cp Pack) findDirectAccount(args []string) (bool, Account, error) {
 	return true, account, nil
 }
 
+//revive:disable-next-line:line-length-limit
 func (cp Pack) findMatchAccount(args []string, prompt list.Prompt) (bool, Account, error) {
-	logger.InfoMsgf("looking for matching account using provided args: %v", args)
+	logger.InfoMsgf(
+		"looking for matching account using provided args: %v",
+		args,
+	)
 
 	var account Account
 	tfs := TagFilterSet{}
@@ -77,13 +90,19 @@ func (cp Pack) findMatchAccount(args []string, prompt list.Prompt) (bool, Accoun
 	case 0:
 		return false, account, nil
 	case 1:
-		logger.InfoMsgf("found single matching account: %s", accounts[0].Account)
+		logger.InfoMsgf(
+			"found single matching account: %s",
+			accounts[0].Account,
+		)
 		return true, accounts[0], nil
 	default:
 		logger.InfoMsgf("found %d matches", len(accounts))
 		optSet := make(list.OptionSet, len(accounts))
 		for index, account := range accounts {
-			optSet[index] = list.Option{Name: account.Account, Metadata: account.Tags}
+			optSet[index] = list.Option{
+				Name:     account.Account,
+				Metadata: account.Tags,
+			}
 		}
 		index, err := prompt.Execute("Pick an account", optSet)
 		if err != nil {

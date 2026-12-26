@@ -69,7 +69,10 @@ func schemaVersionCheck(data []byte) error {
 		return err
 	}
 	if c.Version != specVersion {
-		return SpecVersionError{ActualVersion: c.Version, ExpectedVersion: specVersion}
+		return SpecVersionError{
+			ActualVersion:   c.Version,
+			ExpectedVersion: specVersion,
+		}
 	}
 	return nil
 }
@@ -80,6 +83,7 @@ func (c Cartogram) writeToFile(filePath string) error {
 	if err != nil {
 		return err
 	}
+	//revive:disable-next-line:add-constant
 	err = ioutil.WriteFile(filePath, data, 0600)
 	return err
 }

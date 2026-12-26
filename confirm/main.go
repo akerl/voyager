@@ -1,7 +1,9 @@
+// Package confirm provides helpers for prompting the user for confirmation
 package confirm
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -20,7 +22,7 @@ func Text(confirm string, prompt ...string) error {
 	}
 	cleanedInput := strings.TrimSpace(confirmInput)
 	if cleanedInput != confirm {
-		return fmt.Errorf("aborting")
+		return errors.New("aborting")
 	}
 	return nil
 }

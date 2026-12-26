@@ -21,7 +21,10 @@ type ResolveOptions struct {
 }
 
 // ResolveAll selects all matching paths based on provided args
+//
+//revive:disable-next-line:line-length-limit
 func (g *Grapher) ResolveAll(args, roleNames, profileNames []string) ([]Path, error) {
+	//revive:disable-next-line:line-length-limit
 	logger.InfoMsgf("resolving all paths based on %v / %v / %v", args, roleNames, profileNames)
 
 	tfs := cartogram.TagFilterSet{}
@@ -44,6 +47,8 @@ func (g *Grapher) ResolveAll(args, roleNames, profileNames []string) ([]Path, er
 }
 
 // Resolve selects a valid path to the target account and role
+//
+//revive:disable-next-line:line-length-limit
 func (g *Grapher) Resolve(args, roleNames, profileNames []string) (Path, error) {
 	opts := ResolveOptions{
 		Args:         args,
@@ -53,7 +58,8 @@ func (g *Grapher) Resolve(args, roleNames, profileNames []string) (Path, error) 
 	return g.ResolveWithOptions(opts)
 }
 
-// ResolveWithOptions resolves a valid path using the provided options and the graph
+// ResolveWithOptions resolves a valid path using the provided options and
+// the graph
 func (g *Grapher) ResolveWithOptions(opts ResolveOptions) (Path, error) {
 	logger.InfoMsgf(
 		"resolving a path based on %v / %v / %v",
@@ -71,6 +77,7 @@ func (g *Grapher) ResolveWithOptions(opts ResolveOptions) (Path, error) {
 	return g.filterPaths(account, opts.RoleNames, opts.ProfileNames)
 }
 
+//revive:disable-next-line:line-length-limit
 func (g *Grapher) filterPaths(account cartogram.Account, r, p []string) (Path, error) {
 	paths, err := g.findAllPaths(account)
 	if err != nil {
@@ -88,11 +95,13 @@ func (g *Grapher) filterPaths(account cartogram.Account, r, p []string) (Path, e
 	}
 
 	if len(paths) > 1 {
+		//revive:disable-next-line:line-length-limit
 		logger.InfoMsg("multiple valid paths detected. Selecting the first option")
 	}
 	return paths[0], nil
 }
 
+//revive:disable-next-line:line-length-limit
 func (g *Grapher) selectTargetAccount(args []string) (cartogram.Account, error) {
 	logger.InfoMsgf("looking up account based on %v", args)
 	return g.Pack.FindWithPrompt(args, g.Prompt)
@@ -113,6 +122,8 @@ func (g *Grapher) findAllPaths(account cartogram.Account) ([]Path, error) {
 	return allPaths, nil
 }
 
+//revive:disable-next-line:cognitive-complexity
+//revive:disable-next-line:line-length-limit
 func (g *Grapher) findPathToRole(account cartogram.Account, role cartogram.Role) ([]Path, error) {
 	var allPaths []Path
 
@@ -147,6 +158,7 @@ func (g *Grapher) findPathToRole(account cartogram.Account, role cartogram.Role)
 	return allPaths, nil
 }
 
+//revive:disable-next-line:line-length-limit
 func (g *Grapher) pathIsViable(account, role string) (cartogram.Account, cartogram.Role, bool) {
 	ok, accountObj := g.Pack.Lookup(account)
 	if !ok {
@@ -155,12 +167,14 @@ func (g *Grapher) pathIsViable(account, role string) (cartogram.Account, cartogr
 	}
 	ok, roleObj := accountObj.Roles.Lookup(role)
 	if !ok {
+		//revive:disable-next-line:line-length-limit
 		logger.DebugMsgf("found dead end due to missing role: %s/%s", account, role)
 		return cartogram.Account{}, cartogram.Role{}, false
 	}
 	return accountObj, roleObj, true
 }
 
+//revive:disable-next-line:line-length-limit
 func (g *Grapher) filterByRole(paths []Path, roleNames []string) ([]Path, error) {
 	af := func(p Path) string {
 		return p[len(p)-1].Role
@@ -181,6 +195,7 @@ func (g *Grapher) filterByRole(paths []Path, roleNames []string) ([]Path, error)
 	return filterPathsByAttribute(paths, role, af), nil
 }
 
+//revive:disable-next-line:line-length-limit
 func (g *Grapher) filterByProfile(paths []Path, profileNames []string) ([]Path, error) {
 	af := func(p Path) string {
 		return p[0].Profile

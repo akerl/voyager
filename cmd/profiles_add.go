@@ -45,6 +45,7 @@ func profilesAddRunner(_ *cobra.Command, args []string) error {
 	check := store.Check(profile)
 	if check {
 		fmt.Println(
+			//revive:disable-next-line:line-length-limit
 			"Profile is already stored; if you wish to update it, use the rotate command. " +
 				"If you want to remove it, use the remove command",
 		)

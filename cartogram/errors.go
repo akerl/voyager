@@ -4,7 +4,8 @@ import (
 	"fmt"
 )
 
-// SpecVersionError indicates the cartogram version doesn't match voyager version
+// SpecVersionError indicates the cartogram version doesn't match voyager
+// version
 type SpecVersionError struct {
 	ActualVersion, ExpectedVersion int
 }

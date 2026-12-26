@@ -1,3 +1,4 @@
+// Package profiles defines credential profiles stored for starting the process
 package profiles
 
 import (

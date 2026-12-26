@@ -1,8 +1,10 @@
+// Package yubikey defines voyager interactions with a Yubikey token
 package yubikey
 
 import (
 	"encoding/base32"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io/ioutil"
 	"os"
@@ -117,7 +119,7 @@ func (p *Prompt) Prompt(arn string) (string, error) {
 	name := p.otpName(arn)
 	exists := p.otpExists(name)
 	if !exists {
-		return "", fmt.Errorf("failed to connect to yubikey")
+		return "", errors.New("failed to connect to yubikey")
 	}
 
 	return p.otpCode(name)
@@ -139,6 +141,7 @@ func (p *Prompt) Store(arn, base32seed string) error {
 		logger.InfoMsg("failed to decode Base32 seed")
 		return err
 	}
+	//revive:disable-next-line:add-constant
 	return oath.Put(name, ykoath.HmacSha1, ykoath.Totp, 6, secret, true)
 }
 
@@ -159,6 +162,7 @@ func (p *Prompt) PluggedIn() bool {
 	if err != nil {
 		return false
 	}
+	//revive:disable-next-line:unhandled-error
 	oath.Close()
 	return true
 }
@@ -222,6 +226,7 @@ func (p *Prompt) getDevice(name string) (*ykoath.OATH, error) {
 	_, err = oath.Select()
 
 	if err != nil {
+		//revive:disable-next-line:unhandled-error
 		oath.Close()
 		return nil, err
 	}

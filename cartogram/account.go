@@ -4,12 +4,15 @@ import (
 	"regexp"
 )
 
+//revive:disable:line-length-limit
 const (
 	// roleSourceRegexString matches an account number and role name, /-delimited
 	// Per https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html .
 	// role names can contain alphanumeric characters, and these symbols: +=,.@_-
 	sourceRegexString = `^(\d{12})/([a-zA-Z0-9+=,.@_-]+)$`
 )
+
+//revive:enable:line-length-limit
 
 var sourceRegex = regexp.MustCompile(sourceRegexString)
 
@@ -134,8 +137,9 @@ func (s Source) IsProfile() bool {
 	return !sourceRegex.MatchString(s.Path)
 }
 
-// Parse returns the account and role for a non-profile Path, or two empty strings
-func (s Source) Parse() (string, string) {
+// Parse returns the account and role for a non-profile Path, or two empty
+// strings
+func (s Source) Parse() (account string, role string) {
 	if s.IsProfile() {
 		return "", ""
 	}

@@ -10,7 +10,12 @@ import (
 
 func init() {
 	profilesCmd.AddCommand(profilesRotateCmd)
-	profilesRotateCmd.Flags().BoolP("yubikey", "y", false, "Store MFA on yubikey")
+	profilesRotateCmd.Flags().BoolP(
+		"yubikey",
+		"y",
+		false,
+		"Store MFA on yubikey",
+	)
 }
 
 var profilesRotateCmd = &cobra.Command{

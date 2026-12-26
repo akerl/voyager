@@ -55,7 +55,8 @@ func (p Path) Traverse() (creds.Creds, error) {
 	return p.TraverseWithOptions(DefaultTraverseOptions())
 }
 
-// TraverseWithOptions executes a path and returns the final resulting credentials
+// TraverseWithOptions executes a path and returns the final resulting
+// credentials
 func (p Path) TraverseWithOptions(opts TraverseOptions) (creds.Creds, error) {
 	logger.InfoMsgf("traversing path %+v with options %+v", p, opts)
 
@@ -95,6 +96,8 @@ func (p Path) TraverseWithOptions(opts TraverseOptions) (creds.Creds, error) {
 }
 
 // Traverse executes a Hop, returning the new credentials
+//
+//revive:disable-next-line:line-length-limit
 func (h Hop) Traverse(c creds.Creds, opts TraverseOptions) (creds.Creds, error) {
 	key := h.toKey()
 	mutex.Lock(key)

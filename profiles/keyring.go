@@ -101,7 +101,7 @@ type itemStruct struct {
 	EnvVars map[string]string
 }
 
-func (k *KeyringStore) parseItem(item keyring.Item) (credentials.Value, error) {
+func (*KeyringStore) parseItem(item keyring.Item) (credentials.Value, error) {
 	is := itemStruct{}
 	err := json.Unmarshal(item.Data, &is)
 	if err != nil {

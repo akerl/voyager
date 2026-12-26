@@ -1,7 +1,9 @@
+// Package multi defines tools for running commands on multiple AWS roles
 package multi
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -57,13 +59,14 @@ func (p Processor) Exec(cmd []string) (map[string]ExecResult, error) {
 	}
 
 	if !p.confirm(paths) {
-		return map[string]ExecResult{}, fmt.Errorf("aborted by user")
+		return map[string]ExecResult{}, errors.New("aborted by user")
 	}
 
 	inputCh := make(chan workerInput, len(paths))
 	outputCh := make(chan workerOutput, len(paths))
 	refreshCh := make(chan time.Time)
 
+	//revive:disable-next-line:add-constant
 	for i := 1; i <= 10; i++ {
 		go execWorker(inputCh, outputCh)
 	}
@@ -109,11 +112,11 @@ func (p Processor) Exec(cmd []string) (map[string]ExecResult, error) {
 }
 
 // ParseKey derives an output key from an account
-func (p Processor) ParseKey(account cartogram.Account) (string, cartogram.Tags) {
+func (p Processor) ParseKey(acc cartogram.Account) (string, cartogram.Tags) {
 	if p.KeyFunc == nil {
-		return DefaultKeyFunc(account)
+		return DefaultKeyFunc(acc)
 	}
-	return p.KeyFunc(account)
+	return p.KeyFunc(acc)
 }
 
 // DefaultKeyFunc uses the account's ID as the key, and passes through its tags

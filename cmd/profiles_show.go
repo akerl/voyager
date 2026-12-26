@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"errors"
 	"fmt"
 
 	"github.com/akerl/voyager/v3/profiles"
@@ -20,7 +21,7 @@ var profilesShowCmd = &cobra.Command{
 
 func profilesShowRunner(_ *cobra.Command, args []string) error {
 	if len(args) != 1 {
-		return fmt.Errorf("no profile name provided")
+		return errors.New("no profile name provided")
 	}
 	profile := args[0]
 

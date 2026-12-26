@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"regexp"
-	"sort"
+	"slices"
 	"strings"
 )
 
@@ -28,7 +28,7 @@ func (t Tags) String() string {
 		sortedTags[i] = k
 		i++
 	}
-	sort.Strings(sortedTags)
+	slices.Sort(sortedTags)
 
 	var buffer bytes.Buffer
 	for _, k := range sortedTags {
@@ -62,6 +62,8 @@ func (tfs *TagFilterSet) LoadFromArgs(args []string) error {
 }
 
 // Match checks if an account matches the tag filter
+//
+//revive:disable-next-line:cognitive-complexity
 func (tf TagFilter) Match(a Account) bool {
 	if tf.Name != "" {
 		if tf.Value.MatchString(a.Tags[tf.Name]) {

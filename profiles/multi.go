@@ -1,7 +1,7 @@
 package profiles
 
 import (
-	"fmt"
+	"errors"
 
 	"github.com/aws/aws-sdk-go/aws/credentials"
 )
@@ -12,6 +12,8 @@ type MultiStore struct {
 }
 
 // Lookup looks up creds from the list of backends
+//
+//revive:disable-next-line:cognitive-complexity
 func (m *MultiStore) Lookup(profile string) (credentials.Value, error) {
 	logger.InfoMsgf("looking up %s in multi store", profile)
 
@@ -28,7 +30,8 @@ func (m *MultiStore) Lookup(profile string) (credentials.Value, error) {
 		logger.DebugMsgf("backend failed with error: %s", err)
 	}
 	if creds.AccessKeyID == "" {
-		return credentials.Value{}, fmt.Errorf("all backends failed to return creds")
+		errMsg := errors.New("all backends failed to return creds")
+		return credentials.Value{}, errMsg
 	}
 
 	writeIndex, writer := m.getWriter()
@@ -69,7 +72,7 @@ func (m *MultiStore) Delete(profile string) error {
 func (m *MultiStore) Write(s string, c credentials.Value) error {
 	_, writer := m.getWriter()
 	if writer == nil {
-		return fmt.Errorf("no writers available in backends")
+		return errors.New("no writers available in backends")
 	}
 	return writer.Write(s, c)
 }

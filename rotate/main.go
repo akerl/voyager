@@ -1,7 +1,10 @@
+// Package rotate handles the flow of rotating AWS keys and MFA
 package rotate
 
 import (
+	"errors"
 	"fmt"
+	"net/http"
 	"os"
 	"strings"
 	"time"
@@ -54,6 +57,8 @@ func (r *Rotator) getStore() profiles.Store {
 }
 
 // Execute rotates the users keypair and MFA
+//
+//revive:disable-next-line:cognitive-complexity
 func (r *Rotator) Execute() error { // revive:disable-line:cyclomatic
 	profile, err := r.getProfile()
 	if err != nil {
@@ -158,7 +163,7 @@ func (r *Rotator) getAwsSession() (*session.Session, error) {
 		return nil, err
 	}
 	if r.validCreds.AccessKeyID == "" {
-		return nil, fmt.Errorf("no valid credentials set")
+		return nil, errors.New("no valid credentials set")
 	}
 	awsConfig := aws.NewConfig().WithRegion(region).WithCredentials(
 		credentials.NewStaticCredentialsFromCreds(r.validCreds),
@@ -167,21 +172,21 @@ func (r *Rotator) getAwsSession() (*session.Session, error) {
 }
 
 func (r *Rotator) getIamClient() (*iam.IAM, error) {
-	session, err := r.getAwsSession()
+	s, err := r.getAwsSession()
 	if err != nil {
 		return nil, err
 	}
 	logger.InfoMsg("loading new IAM client")
-	return iam.New(session), nil
+	return iam.New(s), nil
 }
 
 func (r *Rotator) getStsClient() (*sts.STS, error) {
-	session, err := r.getAwsSession()
+	s, err := r.getAwsSession()
 	if err != nil {
 		return nil, err
 	}
 	logger.InfoMsg("loading new STS client")
-	return sts.New(session), nil
+	return sts.New(s), nil
 }
 
 func (r *Rotator) getUsername() (string, error) {
@@ -224,7 +229,7 @@ func (r *Rotator) swapForMfaSession() error { // revive:disable-line:cyclomatic
 	r.existingMfaArn = *listMfa[0].SerialNumber
 
 	if r.validCreds.AccessKeyID == "" {
-		return fmt.Errorf("no valid credentials set")
+		return errors.New("no valid credentials set")
 	}
 
 	c := creds.Creds{
@@ -286,7 +291,7 @@ func (r *Rotator) deleteOtherKey() error {
 			return err
 		}
 	}
-	return fmt.Errorf("other key vanished!?")
+	return errors.New("other key vanished!?")
 }
 
 func (r *Rotator) deleteOriginalKey() error {
@@ -329,10 +334,11 @@ func (r *Rotator) generateNewKey() error {
 
 	logger.InfoMsg("patching multistore with static creds")
 	store := r.getStore()
+	//revive:disable-next-line:unhandled-error
 	store.Delete(profile)
 	writableStore, ok := store.(profiles.WritableStore)
 	if !ok {
-		return fmt.Errorf("provided store doesn't support writes")
+		return errors.New("provided store doesn't support writes")
 	}
 	err = writableStore.Write(
 		profile,
@@ -388,6 +394,8 @@ func (r *Rotator) deleteMfaDevice() error {
 	return err
 }
 
+//revive:disable-next-line:function-length
+//revive:disable-next-line:cognitive-complexity
 func (r *Rotator) createMfaDevice() error { // revive:disable-line:cyclomatic
 	iamClient, err := r.getIamClient()
 	if err != nil {
@@ -421,13 +429,21 @@ func (r *Rotator) createMfaDevice() error { // revive:disable-line:cyclomatic
 	qrterminal.Generate(qrURL, qrterminal.L, os.Stdout)
 	fmt.Printf("MFA secret: %s\n", newMfaDevice.Base32StringSeed)
 
+	//revive:disable-next-line:add-constant
 	timeTwo := time.Now().Add(time.Second * -30)
+	//revive:disable-next-line:add-constant
 	timeOne := timeTwo.Add(time.Second * -30)
-	authCodeOne, err := totp.GenerateCode(string(newMfaDevice.Base32StringSeed), timeOne)
+	authCodeOne, err := totp.GenerateCode(
+		string(newMfaDevice.Base32StringSeed),
+		timeOne,
+	)
 	if err != nil {
 		return err
 	}
-	authCodeTwo, err := totp.GenerateCode(string(newMfaDevice.Base32StringSeed), timeTwo)
+	authCodeTwo, err := totp.GenerateCode(
+		string(newMfaDevice.Base32StringSeed),
+		timeTwo,
+	)
 	if err != nil {
 		return err
 	}
@@ -451,7 +467,10 @@ func (r *Rotator) createMfaDevice() error { // revive:disable-line:cyclomatic
 	if !ok {
 		logger.InfoMsg("mfa prompt is not writable")
 	}
-	err = writer.Store(*newMfaDevice.SerialNumber, string(newMfaDevice.Base32StringSeed))
+	err = writer.Store(
+		*newMfaDevice.SerialNumber,
+		string(newMfaDevice.Base32StringSeed),
+	)
 	if err != nil {
 		fmt.Println("Failed to store new MFA seed, but treating as non-fatal.")
 		fmt.Println("Please make sure to scan the above QR code.")
@@ -493,7 +512,11 @@ func (r *Rotator) testAuth() error {
 	}
 
 	grapher := travel.Grapher{Pack: pack}
-	path, err := grapher.Resolve([]string{account}, []string{role}, []string{profile})
+	path, err := grapher.Resolve(
+		[]string{account},
+		[]string{role},
+		[]string{profile},
+	)
 	if err != nil {
 		return err
 	}
@@ -521,10 +544,13 @@ func (r *Rotator) testAuth() error {
 	return nil
 }
 
+//revive:disable-next-line:cognitive-complexity
 func (r *Rotator) waitForConsistency() error {
 	fmt.Println("Waiting for new IAM keypair to sync across AWS's backend")
 	fmt.Println("This may take up to a minute")
+	//revive:disable-next-line:add-constant
 	for range 6 {
+		//revive:disable-next-line:add-constant
 		time.Sleep(5 * time.Second)
 		stsClient, err := r.getStsClient()
 		if err != nil {
@@ -535,10 +561,10 @@ func (r *Rotator) waitForConsistency() error {
 			return nil
 		}
 		aerr, ok := err.(awserr.RequestFailure)
-		if !ok || aerr.StatusCode() != 403 {
+		if !ok || aerr.StatusCode() != http.StatusForbidden {
 			return err
 		}
 		logger.InfoMsgf("pausing to retry after error: %s", aerr)
 	}
-	return fmt.Errorf("failed after 10 retries")
+	return errors.New("failed after 10 retries")
 }

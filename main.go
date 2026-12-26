@@ -1,3 +1,4 @@
+// voyager traverses a DAG of AWS role assumptions to connect to accounts
 package main
 
 import (

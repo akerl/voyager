@@ -14,8 +14,9 @@ type Cache interface {
 	Delete(Hop) error
 }
 
-// CheckCache returns credentials if they exist in the cache and are still valid
-// If the credentials exist but are invalid/expired, it removes them from the cache
+// CheckCache returns credentials if they exist in the cache and are still
+// valid. If the credentials exist but are invalid/expired, it removes them
+// from the cache
 func CheckCache(c Cache, h Hop) (creds.Creds, bool) {
 	logger.DebugMsgf("checking cache for %+v", h)
 	cachedCreds, ok := c.Get(h)
@@ -29,6 +30,7 @@ func CheckCache(c Cache, h Hop) (creds.Creds, bool) {
 			return cachedCreds, true
 		}
 	}
+	//revive:disable-next-line:unhandled-error
 	c.Delete(h)
 	return creds.Creds{}, false
 }
@@ -37,17 +39,17 @@ func CheckCache(c Cache, h Hop) (creds.Creds, bool) {
 type NullCache struct{}
 
 // Put is a no-op for NullCache
-func (nc *NullCache) Put(_ Hop, _ creds.Creds) error {
+func (*NullCache) Put(_ Hop, _ creds.Creds) error {
 	return nil
 }
 
 // Get for NullCache always returns empty Creds / false
-func (nc *NullCache) Get(_ Hop) (creds.Creds, bool) {
+func (*NullCache) Get(_ Hop) (creds.Creds, bool) {
 	return creds.Creds{}, false
 }
 
 // Delete is a no-op for NullCache
-func (nc *NullCache) Delete(_ Hop) error {
+func (*NullCache) Delete(_ Hop) error {
 	return nil
 }
 
@@ -71,8 +73,8 @@ func (mc *MapCache) Put(h Hop, c creds.Creds) error {
 func (mc *MapCache) Get(h Hop) (creds.Creds, bool) {
 	key := mc.hopToKey(h)
 	logger.DebugMsgf("mapcache: getting %s", key)
-	creds, ok := mc.creds[key]
-	return creds, ok
+	c, ok := mc.creds[key]
+	return c, ok
 }
 
 // Delete removes credentials from the cache
@@ -83,7 +85,7 @@ func (mc *MapCache) Delete(h Hop) error {
 	return nil
 }
 
-func (mc *MapCache) hopToKey(h Hop) string {
+func (*MapCache) hopToKey(h Hop) string {
 	if h.Profile != "" {
 		return fmt.Sprintf("profile--%s", h.Profile)
 	}

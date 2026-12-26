@@ -27,7 +27,8 @@ func init() {
 	travelCmd.Flags().String("service", "", "Service path for console URL")
 }
 
-// revive:disable-next-line:cyclomatic
+//revive:disable-next-line:cyclomatic
+//revive:disable-next-line:cognitive-complexity
 func travelRunner(cmd *cobra.Command, args []string) error {
 	flags := cmd.Flags()
 
@@ -71,7 +72,11 @@ func travelRunner(cmd *cobra.Command, args []string) error {
 		Pack:   pack,
 	}
 
-	path, err := grapher.Resolve(args, []string{flagRole}, []string{flagProfile})
+	path, err := grapher.Resolve(
+		args,
+		[]string{flagRole},
+		[]string{flagProfile},
+	)
 	if err != nil {
 		return err
 	}

@@ -2,6 +2,7 @@ package profiles
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -31,16 +32,16 @@ func (p *PromptStore) Lookup(profile string) (credentials.Value, error) {
 }
 
 // Check is always false, because user input is never cached
-func (p *PromptStore) Check(_ string) bool {
+func (*PromptStore) Check(_ string) bool {
 	return false
 }
 
 // Delete is a no-op, as Prompt never stores credentials
-func (p *PromptStore) Delete(_ string) error {
+func (*PromptStore) Delete(_ string) error {
 	return nil
 }
 
-func (p *PromptStore) getUserInput(message string) (string, error) {
+func (*PromptStore) getUserInput(message string) (string, error) {
 	infoReader := bufio.NewReader(os.Stdin)
 	fmt.Fprint(os.Stderr, message)
 	info, err := infoReader.ReadString('\n')
@@ -49,7 +50,7 @@ func (p *PromptStore) getUserInput(message string) (string, error) {
 	}
 	info = strings.TrimSpace(info)
 	if info == "" {
-		return "", fmt.Errorf("no input provided")
+		return "", errors.New("no input provided")
 	}
 	return info, nil
 }
