@@ -15,7 +15,7 @@ require (
 	github.com/pquerna/otp v1.4.0
 	github.com/spf13/cobra v1.8.0
 	github.com/vbauerster/mpb/v4 v4.12.2
-	github.com/yawn/ykoath v1.0.5
+	github.com/yawn/ykoath v1.0.6
 )
 
 require (
