@@ -12,7 +12,7 @@ require (
 	github.com/akerl/timber/v2 v2.0.1
 	github.com/aws/aws-sdk-go v1.55.8
 	github.com/mdp/qrterminal/v3 v3.2.0
-	github.com/pquerna/otp v1.4.0
+	github.com/pquerna/otp v1.5.0
 	github.com/spf13/cobra v1.10.2
 	github.com/vbauerster/mpb/v4 v4.12.2
 	github.com/yawn/ykoath v1.0.6
