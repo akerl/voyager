@@ -8,12 +8,12 @@ require (
 	github.com/99designs/keyring v1.2.2
 	github.com/BurntSushi/locker v0.0.0-20171006230638-a6e239ea1c69
 	github.com/akerl/input v0.0.14
-	github.com/akerl/speculate/v2 v2.6.5
+	github.com/akerl/speculate/v2 v2.6.10
 	github.com/akerl/timber/v2 v2.0.1
-	github.com/aws/aws-sdk-go v1.50.20
+	github.com/aws/aws-sdk-go v1.55.8
 	github.com/mdp/qrterminal/v3 v3.2.0
 	github.com/pquerna/otp v1.4.0
-	github.com/spf13/cobra v1.8.0
+	github.com/spf13/cobra v1.10.2
 	github.com/vbauerster/mpb/v4 v4.12.2
 	github.com/yawn/ykoath v1.0.6
 )
@@ -40,12 +40,12 @@ require (
 	github.com/lucasb-eyer/go-colorful v1.2.0 // indirect
 	github.com/mattn/go-isatty v0.0.20 // indirect
 	github.com/mattn/go-runewidth v0.0.15 // indirect
-	github.com/mattn/go-shellwords v1.0.12 // indirect
+	github.com/mattn/go-shellwords v1.0.17 // indirect
 	github.com/mtibben/percent v0.2.1 // indirect
 	github.com/nsf/termbox-go v1.1.1 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/rivo/uniseg v0.4.3 // indirect
-	github.com/spf13/pflag v1.0.5 // indirect
+	github.com/spf13/pflag v1.0.9 // indirect
 	golang.org/x/crypto v0.0.0-20210921155107-089bfa567519 // indirect
 	golang.org/x/sys v0.14.0 // indirect
 	golang.org/x/term v0.13.0 // indirect
