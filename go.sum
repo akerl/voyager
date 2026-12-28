@@ -10,8 +10,8 @@ github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d h1:licZJFw2RwpH
 github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d/go.mod h1:asat636LX7Bqt5lYEZ27JNDcqxfjdBQuJ/MM4CN/Lzo=
 github.com/akerl/go-fuzzyfinder v0.8.1-0.20240219013315-145c720c8ce9 h1:7mZ6wJbk5Abj6wNV1bl5QUt/AwkyovoAg1lMM3/ehFE=
 github.com/akerl/go-fuzzyfinder v0.8.1-0.20240219013315-145c720c8ce9/go.mod h1:Bjpz5im+tppKE9Ii6UK1h+6RaX/lUvJ0ruO4LIYRkqo=
-github.com/akerl/input v0.0.14 h1:6xgNmXqqbEkekdRUO8d8T4a7ynCQauPdS1rEDfyLnBY=
-github.com/akerl/input v0.0.14/go.mod h1:41zcGcoQwC2MxyOobNirratBbfv2ChL/QbYNlvTREo0=
+github.com/akerl/input v0.0.16 h1:I5uhNhamU/U+qoTr+Kgpp9ZdW9tNQb2AFhX0gpC7hqk=
+github.com/akerl/input v0.0.16/go.mod h1:41zcGcoQwC2MxyOobNirratBbfv2ChL/QbYNlvTREo0=
 github.com/akerl/speculate/v2 v2.6.10 h1:fwjpThsWbdGnfwbtMvZB1+eDYv9NFJ/QUMu0gi21KjA=
 github.com/akerl/speculate/v2 v2.6.10/go.mod h1:2p/0bqQHSptlBLVyscfNU3Xkto0BeVRYiKDrGEr71fM=
 github.com/akerl/timber/v2 v2.0.1 h1:hY4VCOJns7KsxwxP/ifSt3Rz9GZCfKewapaimObnA2E=
