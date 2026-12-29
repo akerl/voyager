@@ -8,7 +8,7 @@ require (
 	github.com/99designs/keyring v1.2.2
 	github.com/BurntSushi/locker v0.0.0-20171006230638-a6e239ea1c69
 	github.com/akerl/input v0.0.16
-	github.com/akerl/speculate/v2 v2.6.10
+	github.com/akerl/speculate/v2 v2.6.11
 	github.com/akerl/timber/v2 v2.0.1
 	github.com/aws/aws-sdk-go v1.55.8
 	github.com/mdp/qrterminal/v3 v3.2.0
@@ -40,7 +40,7 @@ require (
 	github.com/lucasb-eyer/go-colorful v1.2.0 // indirect
 	github.com/mattn/go-isatty v0.0.20 // indirect
 	github.com/mattn/go-runewidth v0.0.15 // indirect
-	github.com/mattn/go-shellwords v1.0.17 // indirect
+	github.com/mattn/go-shellwords v1.0.18 // indirect
 	github.com/mtibben/percent v0.2.1 // indirect
 	github.com/nsf/termbox-go v1.1.1 // indirect
 	github.com/pkg/errors v0.9.1 // indirect

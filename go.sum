@@ -12,8 +12,8 @@ github.com/akerl/go-fuzzyfinder v0.8.1-0.20240219013315-145c720c8ce9 h1:7mZ6wJbk
 github.com/akerl/go-fuzzyfinder v0.8.1-0.20240219013315-145c720c8ce9/go.mod h1:Bjpz5im+tppKE9Ii6UK1h+6RaX/lUvJ0ruO4LIYRkqo=
 github.com/akerl/input v0.0.16 h1:I5uhNhamU/U+qoTr+Kgpp9ZdW9tNQb2AFhX0gpC7hqk=
 github.com/akerl/input v0.0.16/go.mod h1:41zcGcoQwC2MxyOobNirratBbfv2ChL/QbYNlvTREo0=
-github.com/akerl/speculate/v2 v2.6.10 h1:fwjpThsWbdGnfwbtMvZB1+eDYv9NFJ/QUMu0gi21KjA=
-github.com/akerl/speculate/v2 v2.6.10/go.mod h1:2p/0bqQHSptlBLVyscfNU3Xkto0BeVRYiKDrGEr71fM=
+github.com/akerl/speculate/v2 v2.6.11 h1:hVMu+zRrsNjzqaWx5irDjIlyyKzRmPLxWI6FFjcOedM=
+github.com/akerl/speculate/v2 v2.6.11/go.mod h1:BDTD6oqRpMzpcbr1MVQUGfA4tG9HKw4/Ibq962cf1ck=
 github.com/akerl/timber/v2 v2.0.1 h1:hY4VCOJns7KsxwxP/ifSt3Rz9GZCfKewapaimObnA2E=
 github.com/akerl/timber/v2 v2.0.1/go.mod h1:jBjRGI2CWuvbZlrZkp1JO/X51pMlbg72NFy+Vnd59oI=
 github.com/aws/aws-sdk-go v1.55.8 h1:JRmEUbU52aJQZ2AjX4q4Wu7t4uZjOu71uyNmaWlUkJQ=
@@ -72,8 +72,8 @@ github.com/mattn/go-runewidth v0.0.9/go.mod h1:H031xJmbD/WCDINGzjvQ9THkh0rPKHF+m
 github.com/mattn/go-runewidth v0.0.14/go.mod h1:Jdepj2loyihRzMpdS35Xk/zdY8IAYHsh153qUoGf23w=
 github.com/mattn/go-runewidth v0.0.15 h1:UNAjwbU9l54TA3KzvqLGxwWjHmMgBUVhBiTjelZgg3U=
 github.com/mattn/go-runewidth v0.0.15/go.mod h1:Jdepj2loyihRzMpdS35Xk/zdY8IAYHsh153qUoGf23w=
-github.com/mattn/go-shellwords v1.0.17 h1:aaZ6xZkEejIjJLRx2mo9CMpMas4Zz5u8I9Z57vC/rJY=
-github.com/mattn/go-shellwords v1.0.17/go.mod h1:EZzvwXDESEeg03EKmM+RmDnNOPKG4lLtQsUlTZDWQ8Y=
+github.com/mattn/go-shellwords v1.0.18 h1:IJUAUxQcNu1gC/720PE4UpsdjNmKaz4ZSGHffKgtgmw=
+github.com/mattn/go-shellwords v1.0.18/go.mod h1:EZzvwXDESEeg03EKmM+RmDnNOPKG4lLtQsUlTZDWQ8Y=
 github.com/mdp/qrterminal/v3 v3.2.0 h1:qteQMXO3oyTK4IHwj2mWsKYYRBOp1Pj2WRYFYYNTCdk=
 github.com/mdp/qrterminal/v3 v3.2.0/go.mod h1:XGGuua4Lefrl7TLEsSONiD+UEjQXJZ4mPzF+gWYIJkk=
 github.com/mtibben/percent v0.2.1 h1:5gssi8Nqo8QU/r2pynCm+hBQHpkB/uNK7BJCFogWdzs=
