@@ -8,7 +8,7 @@ require (
 	github.com/99designs/keyring v1.2.2
 	github.com/BurntSushi/locker v0.0.0-20171006230638-a6e239ea1c69
 	github.com/akerl/input v0.0.16
-	github.com/akerl/speculate/v2 v2.6.12
+	github.com/akerl/speculate/v2 v2.6.13
 	github.com/akerl/timber/v2 v2.0.3
 	github.com/aws/aws-sdk-go v1.55.8
 	github.com/mdp/qrterminal/v3 v3.2.1

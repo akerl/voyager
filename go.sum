@@ -12,8 +12,8 @@ github.com/akerl/go-fuzzyfinder v0.8.1-0.20240219013315-145c720c8ce9 h1:7mZ6wJbk
 github.com/akerl/go-fuzzyfinder v0.8.1-0.20240219013315-145c720c8ce9/go.mod h1:Bjpz5im+tppKE9Ii6UK1h+6RaX/lUvJ0ruO4LIYRkqo=
 github.com/akerl/input v0.0.16 h1:I5uhNhamU/U+qoTr+Kgpp9ZdW9tNQb2AFhX0gpC7hqk=
 github.com/akerl/input v0.0.16/go.mod h1:41zcGcoQwC2MxyOobNirratBbfv2ChL/QbYNlvTREo0=
-github.com/akerl/speculate/v2 v2.6.12 h1:lKUfAbgWNVg9PyHh9/W5I9ql2oUMFLj9mJ5CbwbnEJc=
-github.com/akerl/speculate/v2 v2.6.12/go.mod h1:BDTD6oqRpMzpcbr1MVQUGfA4tG9HKw4/Ibq962cf1ck=
+github.com/akerl/speculate/v2 v2.6.13 h1:CqADMmupGQGyUJDoudlaLIaSOXZE+oMemw66xdgVq78=
+github.com/akerl/speculate/v2 v2.6.13/go.mod h1:BDTD6oqRpMzpcbr1MVQUGfA4tG9HKw4/Ibq962cf1ck=
 github.com/akerl/timber/v2 v2.0.3 h1:hTinZDodVCZCO86eGab8Z3JTlXMjx7OnZ7Y21S2jTcE=
 github.com/akerl/timber/v2 v2.0.3/go.mod h1:jBjRGI2CWuvbZlrZkp1JO/X51pMlbg72NFy+Vnd59oI=
 github.com/aws/aws-sdk-go v1.55.8 h1:JRmEUbU52aJQZ2AjX4q4Wu7t4uZjOu71uyNmaWlUkJQ=
